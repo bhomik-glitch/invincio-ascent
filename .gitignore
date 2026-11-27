@@ -34,3 +34,6 @@ password.md
 
 # Student SSB records — never commit
 FLG Dilution.xlsx
+
+# Local preview dummies — must never reach the live site
+src/assets/written/*/*SAMPLE*
