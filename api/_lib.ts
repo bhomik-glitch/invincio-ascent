@@ -25,14 +25,15 @@ function safeEq(a: string, b: string) {
 
 // AUTH_USERS="9876543210:password1,9123456789:password2"
 // ponytail: plaintext passwords in one env var; move to a DB + bcrypt when the list outgrows an env var.
-export function findUser(phone: string, password: string): string | null {
-  for (const entry of (process.env.AUTH_USERS || "").split(",")) {
+function users(): [phone: string, password: string][] {
+  return (process.env.AUTH_USERS || "").split(",").flatMap((entry) => {
     const i = entry.indexOf(":");
-    if (i < 0) continue;
-    const p = normalizePhone(entry.slice(0, i));
-    if (p === phone && safeEq(entry.slice(i + 1).trim(), password)) return p;
-  }
-  return null;
+    return i < 0 ? [] : [[normalizePhone(entry.slice(0, i)), entry.slice(i + 1).trim()]];
+  });
+}
+
+export function findUser(phone: string, password: string): string | null {
+  return users().find(([p, pw]) => p === phone && safeEq(pw, password))?.[0] ?? null;
 }
 
 function sign(payload: string) {
@@ -56,6 +57,8 @@ export function getSession(req: Req): string | null {
   if (!phone || !exp || !sig) return null;
   if (!safeEq(sig, sign(`${phone}.${exp}`))) return null;
   if (Number(exp) < Date.now() / 1000) return null;
+  // Removing a student from AUTH_USERS must end their access now, not when the cookie expires.
+  if (!users().some(([p]) => p === phone)) return null;
   return phone;
 }
 

@@ -28,4 +28,14 @@ describe("auth", () => {
     expect(getSession(reqWithCookie(cookie.replace("9876543210", "9123456789")))).toBeNull();
     expect(getSession(reqWithCookie(""))).toBeNull();
   });
+
+  it("ends the session once the student is removed from AUTH_USERS", () => {
+    const res = fakeRes();
+    setSession(res, "9123456789");
+    const cookie = String(res.getHeader("Set-Cookie")).split(";")[0];
+    const before = process.env.AUTH_USERS;
+    process.env.AUTH_USERS = "9876543210:secret";
+    expect(getSession(reqWithCookie(cookie))).toBeNull();
+    process.env.AUTH_USERS = before;
+  });
 });

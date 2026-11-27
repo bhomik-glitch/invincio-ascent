@@ -5,10 +5,8 @@ import ConsultationModal from "./ConsultationModal";
 import NotificationsModal from "./NotificationsModal";
 import ResultsModal from "./ResultsModal";
 import NewCoursesModal from "./NewCoursesModal";
-import { nextBatch } from "@/data/batches";
 import GtoGroundOverlay from "./GtoGroundOverlay";
-import MasterclassModal from "./MasterclassModal";
-import { MASTERCLASS, masterclassLive } from "@/data/masterclass";
+import { WrittenResultsModal } from "./WrittenResults";
 import { candidateStories, sortedCandidateStories } from "@/data/candidate-selections";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as [number, number, number, number];
@@ -114,7 +112,7 @@ const HeroSection = ({
   const [resultsOpen, setResultsOpen] = useState(false);
   const [newCoursesOpen, setNewCoursesOpen] = useState(false);
   const [gtoOpen, setGtoOpen] = useState(false);
-  const [masterclassOpen, setMasterclassOpen] = useState(false);
+  const [writtenOpen, setWrittenOpen] = useState(false);
 
   // Rotating batch — paused while the user is reaching for it. A single open
   // batch just sits there; no batch at all falls back to the consultation CTA.
@@ -258,11 +256,10 @@ const HeroSection = ({
               </span>
             </button>
 
-            {/* Secondary — glass outline. Promotes the masterclass while it's live;
-                otherwise names the batch starting soonest and opens enrolment on it. */}
+            {/* Secondary — glass outline */}
             <button
-              onClick={() => (masterclassLive ? setMasterclassOpen(true) : openBatch(nextBatch?.batch.id))}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 px-3.5 py-3 text-center text-[13px] font-semibold tracking-wide text-white/60 sm:border-white/25 sm:px-5 sm:py-3.5 sm:text-white"
+              onClick={() => setWrittenOpen(true)}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 px-3.5 py-3 text-center text-[13px] font-semibold tracking-wide text-white sm:px-5 sm:py-3.5"
               style={{ transition: "background-color 200ms ease, border-color 200ms ease, transform 120ms ease" }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = "rgba(255,255,255,0.45)";
@@ -276,13 +273,7 @@ const HeroSection = ({
               onMouseDown={(e) => (e.currentTarget.style.transform = "scale(0.97)")}
               onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
             >
-              {masterclassLive ? (
-                <>Join {MASTERCLASS.title} <span className="hidden opacity-70 sm:inline">· {MASTERCLASS.dates}</span></>
-              ) : nextBatch ? (
-                <>Join {nextBatch.batch.title} <span className="opacity-70">· {nextBatch.slot.label}</span></>
-              ) : (
-                "View Upcoming Batches"
-              )}
+              Our Written Recommendations
             </button>
           </motion.div>
 
@@ -454,7 +445,7 @@ const HeroSection = ({
     <NotificationsModal isOpen={notifOpen} onClose={() => setNotifOpen(false)} />
     <ResultsModal isOpen={resultsOpen} onClose={() => setResultsOpen(false)} />
     <NewCoursesModal isOpen={newCoursesOpen} initialBatch={coursesBatchId} onClose={() => setNewCoursesOpen(false)} />
-    <MasterclassModal isOpen={masterclassOpen} onClose={() => setMasterclassOpen(false)} />
+    <WrittenResultsModal isOpen={writtenOpen} onClose={() => setWrittenOpen(false)} />
     <GtoGroundOverlay isOpen={gtoOpen} onClose={() => setGtoOpen(false)} />
     </>
   );
