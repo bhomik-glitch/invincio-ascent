@@ -113,7 +113,7 @@ const allBatches: Batch[] = [
     ],
     fee: "₹17,700",
     duration: "15 Days + Online Support",
-    slots: [], // 14 Sep 2026 batch has started; add the next launch date as ["2026-MM-DD"].map(ssbSlot)
+    slots: ["2026-12-11"].map(ssbSlot),
   },
   integrated(
     "NDA",

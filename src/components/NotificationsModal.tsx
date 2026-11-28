@@ -48,6 +48,9 @@ const ssbRange =
     ? `${monthYear(ssbDates[0])} – ${monthYear(ssbDates[ssbDates.length - 1])}`
     : monthYear(ssbDates[0] ?? "");
 
+// Same source for the online batch date; once it passes, the card says "to be announced".
+const onlineStart = batches.find((b) => b.id === "officer-online")?.slots[0]?.label;
+
 const notifications: Notification[] = [
   ...(masterclassLive ? [{
     type: "detail" as const,
@@ -121,11 +124,11 @@ const notifications: Notification[] = [
   {
     type: "detail",
     title: "Online Officer Mentorship Program",
-    badge: "Sep 2026",
+    badge: onlineStart ? `Starts: ${onlineStart}` : "Next batch soon",
     sections: [
       {
         heading: "Batch Start Date",
-        points: ["Current batch (14 Sep 2026) is full — next launch date to be announced"],
+        points: [onlineStart ?? "Next launch date to be announced"],
       },
       {
         heading: "Program Details",
@@ -142,10 +145,10 @@ const notifications: Notification[] = [
         points: ["Rs 17,700/-"],
       },
     ],
-    highlight: "It is not coaching. It is officer-readiness mentoring. Message us to be notified of the next batch.",
+    highlight: `It is not coaching. It is officer-readiness mentoring. ${onlineStart ? `Next online batch starts ${onlineStart} — enroll now.` : "Message us to be notified of the next batch."}`,
     expected: {
       notification: "Admissions Open",
-      application: "Next batch: to be announced",
+      application: onlineStart ? `Next batch starts ${onlineStart}` : "Next batch: to be announced",
     },
   },
   {
