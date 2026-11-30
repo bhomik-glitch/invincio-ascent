@@ -5,7 +5,7 @@ import ResultsSection from "@/components/ResultsSection";
 import PodcastSection from "@/components/PodcastSection";
 import IOppamBanner from "@/components/IOppamBanner";
 import RemtabSection from "@/components/RemtabSection";
-import WrittenResultsSection from "@/components/WrittenResults";
+// import WrittenResultsSection from "@/components/WrittenResults";
 import LeadCentreSection from "@/components/LeadCentreSection";
 import CollaborationsSection from "@/components/CollaborationsSection";
 import CTASection from "@/components/CTASection";
@@ -68,7 +68,7 @@ const Index = () => {
         </div>
       </section>
       <RemtabSection />
-      <WrittenResultsSection />
+      {/* <WrittenResultsSection /> */}
       <LeadCentreSection />
       <CoreOffering />
       <ProcessSection />

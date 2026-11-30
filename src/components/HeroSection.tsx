@@ -6,7 +6,7 @@ import NotificationsModal from "./NotificationsModal";
 import ResultsModal from "./ResultsModal";
 import NewCoursesModal from "./NewCoursesModal";
 import GtoGroundOverlay from "./GtoGroundOverlay";
-import { WrittenResultsModal } from "./WrittenResults";
+// import { WrittenResultsModal } from "./WrittenResults";
 import { candidateStories, sortedCandidateStories } from "@/data/candidate-selections";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as [number, number, number, number];
@@ -112,7 +112,7 @@ const HeroSection = ({
   const [resultsOpen, setResultsOpen] = useState(false);
   const [newCoursesOpen, setNewCoursesOpen] = useState(false);
   const [gtoOpen, setGtoOpen] = useState(false);
-  const [writtenOpen, setWrittenOpen] = useState(false);
+  // const [writtenOpen, setWrittenOpen] = useState(false);
 
   // Rotating batch — paused while the user is reaching for it. A single open
   // batch just sits there; no batch at all falls back to the consultation CTA.
@@ -256,7 +256,7 @@ const HeroSection = ({
               </span>
             </button>
 
-            {/* Secondary — glass outline */}
+            {/* Secondary — glass outline (Written Recommendations, hidden for now)
             <button
               onClick={() => setWrittenOpen(true)}
               className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 px-3.5 py-3 text-center text-[13px] font-semibold tracking-wide text-white sm:px-5 sm:py-3.5"
@@ -275,6 +275,7 @@ const HeroSection = ({
             >
               Our Written Recommendations
             </button>
+            */}
           </motion.div>
 
           {/* Bento grid — stats + GTO CTA */}
@@ -445,7 +446,7 @@ const HeroSection = ({
     <NotificationsModal isOpen={notifOpen} onClose={() => setNotifOpen(false)} />
     <ResultsModal isOpen={resultsOpen} onClose={() => setResultsOpen(false)} />
     <NewCoursesModal isOpen={newCoursesOpen} initialBatch={coursesBatchId} onClose={() => setNewCoursesOpen(false)} />
-    <WrittenResultsModal isOpen={writtenOpen} onClose={() => setWrittenOpen(false)} />
+    {/* <WrittenResultsModal isOpen={writtenOpen} onClose={() => setWrittenOpen(false)} /> */}
     <GtoGroundOverlay isOpen={gtoOpen} onClose={() => setGtoOpen(false)} />
     </>
   );
