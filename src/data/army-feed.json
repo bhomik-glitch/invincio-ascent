@@ -1,7 +1,16 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-03",
   "note": "Curated Indian Army notification feed. scripts/track-army.mjs (GitHub Actions, every 6h) auto-publishes new curated items straight to this file, with each link resolved to the real publisher article URL. To remove an item, set its status to \"hidden\" — it renders nowhere and won't come back.",
   "items": [
+    {
+      "id": "declares-final-results-soldier-nursing-assistant",
+      "title": "INDIAN ARMY DECLARES FINAL RESULTS FOR SOLDIER NURSING ASSISTANT OF RAJASTHAN STATE FOR RECRUITING YEAR 2027",
+      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344829",
+      "source": "www.pib.gov.in",
+      "date": "2026-12-02",
+      "category": "soldier",
+      "status": "published"
+    },
     {
       "id": "nda-1-notification-2027",
       "title": "UPSC NDA 1 2027 Notification: Registration starts on December 2 at upsconline.nic.in; Check Exam Date & Eligibility",
