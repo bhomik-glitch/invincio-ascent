@@ -16,6 +16,9 @@ const filesFor = (files: Record<string, string>, folder: string) =>
     .filter(([path]) => path.includes(`/written/${folder}/`))
     .map(([path, url]) => ({ url, label: path.split("/").pop()!.replace(/\.\w+$/, "") }));
 
+// Shown after everyone else (low-res source photo).
+const LAST = ["Aarnav Malhan"];
+
 export const writtenExams = [
   { id: "nda", label: "NDA Written Cleared" },
 ].map((exam) => ({
@@ -23,6 +26,6 @@ export const writtenExams = [
   students: filesFor(photos, exam.id).map(({ url, label }) => {
     const [name, ...info] = label.split(" - ");
     return { name, info: info.join(" - "), image: url };
-  }),
+  }).sort((a, b) => Number(LAST.includes(a.name)) - Number(LAST.includes(b.name))),
   pdfs: filesFor(pdfs, exam.id),
 }));
