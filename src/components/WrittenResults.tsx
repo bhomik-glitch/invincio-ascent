@@ -18,6 +18,7 @@ const WrittenPanel = ({ layout }: { layout: "slider" | "grid" }) => {
 
   return (
     <div>
+      {writtenExams.length > 1 && (
       <div role="tablist" aria-label="Written exam" className="flex flex-wrap justify-center gap-2">
         {writtenExams.map((e) => (
           <button
@@ -36,6 +37,7 @@ const WrittenPanel = ({ layout }: { layout: "slider" | "grid" }) => {
           </button>
         ))}
       </div>
+      )}
 
       <div role="tabpanel" aria-label={exam.label} className="mt-8">
         {exam.students.length === 0 ? (
@@ -153,7 +155,7 @@ const WrittenResultsSection = () => (
   <section className={`border-b border-[#e5e7eb] bg-white ${SECTION_PAD}`}>
     <div className={CONTAINER}>
       <div className="mb-8 text-center">
-        <p className={`${EYEBROW} mb-3`}>NDA · AFCAT · CDS</p>
+        <p className={`${EYEBROW} mb-3`}>NDA</p>
         <h2 className={H2_LIGHT}>Our Written Recommendations</h2>
       </div>
       <WrittenPanel layout="slider" />

@@ -68,7 +68,7 @@ const Index = () => {
         </div>
       </section>
       <RemtabSection />
-      {import.meta.env.DEV && <WrittenResultsSection />}
+      <WrittenResultsSection />
       <LeadCentreSection />
       <CoreOffering />
       <ProcessSection />

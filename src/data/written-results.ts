@@ -18,8 +18,6 @@ const filesFor = (files: Record<string, string>, folder: string) =>
 
 export const writtenExams = [
   { id: "nda", label: "NDA Written Cleared" },
-  { id: "afcat", label: "AFCAT Written Cleared" },
-  { id: "cds", label: "CDS Written Cleared" },
 ].map((exam) => ({
   ...exam,
   students: filesFor(photos, exam.id).map(({ url, label }) => {
