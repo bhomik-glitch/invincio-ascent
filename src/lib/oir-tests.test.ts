@@ -19,7 +19,7 @@ describe("OIR test bank", () => {
   it("never repeats a question", () => {
     const seen = new Map<string, string>();
     for (const t of tests) for (const q of t.questions) {
-      const key = GENERIC.test(q.q) ? q.q + [...q.options].sort().join("|") : q.q;
+      const key = q.image?.startsWith("data:") ? q.image : GENERIC.test(q.q) ? q.q + [...q.options].sort().join("|") : q.q;
       expect(seen.get(key), `${t.id} repeats a question from ${seen.get(key)}: ${q.q}`).toBeUndefined();
       seen.set(key, t.id);
     }

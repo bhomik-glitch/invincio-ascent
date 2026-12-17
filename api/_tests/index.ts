@@ -109,6 +109,8 @@ import oir107 from "./oir-107.js";
 import oir108 from "./oir-108.js";
 import oir109 from "./oir-109.js";
 import oir110 from "./oir-110.js";
+import fig1 from "./oir-fig-1.js";
+import fig2 from "./oir-fig-2.js";
 
 export type Question = {
   q: string;
@@ -129,5 +131,5 @@ export type Test = {
 // Tests past their release time. Order = order in the list below.
 export const isLive = (t: Test, now = Date.now()) => !t.releaseAt || Date.parse(t.releaseAt) <= now;
 
-const tests: Test[] = [oir1, oir2, oir3, oir4, oir5, oir6, oir7, oir8, oir9, oir10, oir11, oir12, oir13, oir14, oir15, oir16, oir17, oir18, oir19, oir20, oir21, oir22, oir23, oir24, oir25, oir26, oir27, oir28, oir29, oir30, oir31, oir32, oir33, oir34, oir35, oir36, oir37, oir38, oir39, oir40, oir41, oir42, oir43, oir44, oir45, oir46, oir47, oir48, oir49, oir50, oir51, oir52, oir53, oir54, oir55, oir56, oir57, oir58, oir59, oir60, oir61, oir62, oir63, oir64, oir65, oir66, oir67, oir68, oir69, oir70, oir71, oir72, oir73, oir74, oir75, oir76, oir77, oir78, oir79, oir80, oir81, oir82, oir83, oir84, oir85, oir86, oir87, oir88, oir89, oir90, oir91, oir92, oir93, oir94, oir95, oir96, oir97, oir98, oir99, oir100, oir101, oir102, oir103, oir104, oir105, oir106, oir107, oir108, oir109, oir110];
+const tests: Test[] = [oir1, oir2, oir3, oir4, oir5, oir6, oir7, oir8, oir9, oir10, oir11, oir12, oir13, oir14, oir15, oir16, oir17, oir18, oir19, oir20, oir21, oir22, oir23, oir24, oir25, oir26, oir27, oir28, oir29, oir30, oir31, oir32, oir33, oir34, oir35, oir36, oir37, oir38, oir39, oir40, oir41, oir42, oir43, oir44, oir45, oir46, oir47, oir48, oir49, oir50, oir51, oir52, oir53, oir54, oir55, oir56, oir57, oir58, oir59, oir60, oir61, oir62, oir63, oir64, oir65, oir66, oir67, oir68, oir69, oir70, oir71, oir72, oir73, oir74, oir75, oir76, oir77, oir78, oir79, oir80, oir81, oir82, oir83, oir84, oir85, oir86, oir87, oir88, oir89, oir90, oir91, oir92, oir93, oir94, oir95, oir96, oir97, oir98, oir99, oir100, oir101, oir102, oir103, oir104, oir105, oir106, oir107, oir108, oir109, oir110, fig2, fig1];
 export default tests;
