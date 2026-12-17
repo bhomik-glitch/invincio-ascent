@@ -6,6 +6,7 @@ const links = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Programs", href: "/programs" },
+  { label: "Find Your Entry", href: "/find-your-entry" },
   { label: "Why Invincio", href: "/difference" },
   { label: "Recommendations", href: "/results" },
   { label: "Process", href: "/process" },
@@ -47,12 +48,12 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden xl:flex items-center gap-5">
           {links.map((l) => (
             <Link
               key={l.href}
               to={l.href}
-              className="text-base font-medium text-[#00568C] hover:text-[#2FB4E7] transition-colors duration-150"
+              className="whitespace-nowrap text-sm font-medium text-[#00568C] hover:text-[#2FB4E7] transition-colors duration-150"
               style={{ textDecoration: "none" }}
             >
               {l.label}
@@ -64,7 +65,7 @@ const Navbar = () => {
           {/* CTA — golden yellow, deep blue text */}
           <a
             href="#contact"
-            className="hidden md:inline-flex items-center gap-2 bg-[#F6B828] text-[#00568C] px-5 py-2 rounded-full text-sm font-semibold group"
+            className="hidden xl:inline-flex whitespace-nowrap items-center gap-2 bg-[#F6B828] text-[#00568C] px-5 py-2 rounded-full text-sm font-semibold group"
             style={{
               transition: "background-color 200ms ease, transform 120ms ease, box-shadow 200ms ease",
               boxShadow: "0 2px 8px rgba(246,184,40,0.25)",
@@ -87,7 +88,7 @@ const Navbar = () => {
           {/* Mobile hamburger */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden text-[#00568C] p-1"
+            className="xl:hidden text-[#00568C] p-1"
             aria-label="Toggle menu"
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -98,7 +99,7 @@ const Navbar = () => {
       {/* Mobile drawer */}
       {open && (
         <div
-          className="md:hidden border-t border-[#e5e7eb] px-6 py-5 flex flex-col gap-4"
+          className="xl:hidden border-t border-[#e5e7eb] px-6 py-5 flex flex-col gap-4"
           style={{ background: "rgba(255,255,255,0.98)", backdropFilter: "blur(12px)" }}
         >
           {links.map((l) => (

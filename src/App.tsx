@@ -26,6 +26,7 @@ const Tests = lazy(() => import("./pages/Tests"));
 const TakeTest = lazy(() => import("./pages/TakeTest"));
 const InvoiceDemo = lazy(() => import("./pages/InvoiceDemo"));
 const Invoice = lazy(() => import("./pages/Invoice"));
+const FindYourEntry = lazy(() => import("./pages/FindYourEntry"));
 
 const queryClient = new QueryClient();
 
@@ -58,6 +59,7 @@ const App = () => (
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/find-your-entry" element={<FindYourEntry />} />
               <Route element={<RequireAuth />}>
                 <Route path="/tests" element={<Tests />} />
                 <Route path="/tests/:id" element={<TakeTest />} />

@@ -1,31 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Loader2, CheckCircle } from "lucide-react";
-import emailjs from "@emailjs/browser";
+import { sendLead } from "@/lib/lead";
 import { EASE_OUT, TAP_SCALE, TAP_TRANSITION } from "@/lib/design-system";
 import { useModalLock } from "@/lib/modal-lock";
 import { WA_LABEL_MODAL, WA_TEXT_MODAL, waHref, trackWhatsApp } from "@/lib/whatsapp";
-
-// ── EmailJS config ────────────────────────────────────────────────────────────
-const EJ_SERVICE  = "service_2daf7np";
-const EJ_TEMPLATE = "template_kkpre0a";   // lead notification → invincioleads@gmail.com
-const EJ_KEY      = "SvrHhhstrSZ11Wbwx";
-
-/**
- * The form no longer asks leads for an email — follow-up happens by phone, and
- * a third required field on a mobile keyboard cost more conversions than the
- * address was worth.
- *
- * We still send an `email` template variable because template_kkpre0a is
- * believed to use `{{email}}` as its Reply-To. An empty or malformed Reply-To
- * makes EmailJS reject the send outright (422), which would silently lose
- * every lead — worse than the problem we set out to fix. Sending our own
- * inbox keeps the address valid; replies simply come back to us.
- *
- * TODO: once the Reply-To in template_kkpre0a is confirmed or repointed to a
- * static address, delete this and stop sending the field.
- */
-const EJ_FALLBACK_REPLY_TO = "invincioleads@gmail.com";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface Props {
@@ -210,44 +189,13 @@ const ConsultationModal = ({ open, onClose, program }: Props) => {
 
     setStatus("loading");
 
-    const payload = {
-      name:  form.full_name.trim(),
-      phone: form.phone_number.trim(),
-      email: EJ_FALLBACK_REPLY_TO,   // see EJ_FALLBACK_REPLY_TO — keeps Reply-To valid
-      title: program
-        ? `New Defence Consultation Lead — ${program}`
-        : "New Defence Consultation Lead",
-    };
-
     try {
-      console.log("[Invincio] EmailJS send starting…", payload);
-      await emailjs.send(EJ_SERVICE, EJ_TEMPLATE, payload, EJ_KEY);
-      console.log("[Invincio] EmailJS send SUCCESS");
-
+      await sendLead(
+        program ? `New Defence Consultation Lead — ${program}` : "New Defence Consultation Lead",
+        form.full_name.trim(),
+        form.phone_number.trim(),
+      );
       setStatus("success");
-
-      // ── Google Ads conversion diagnostics ─────────────────────────────────
-      const gtagType = typeof window.gtag;
-      const conversionPayload = {
-        send_to: "AW-18079951507/aN3HCOPdqtYcEJPVmK1D",
-      };
-
-      console.log("[Invincio] window.gtag type:", gtagType);
-      console.log("[Invincio] window.dataLayer:", window.dataLayer ?? "NOT DEFINED");
-      console.log("[Invincio] Conversion payload to send:", conversionPayload);
-
-      if (gtagType === "function") {
-        console.log("[Invincio] ✅ gtag IS defined — firing conversion event now");
-        window.gtag("event", "conversion", conversionPayload);
-        console.log("[Invincio] gtag('event', 'conversion', …) call dispatched");
-      } else {
-        console.warn(
-          "[Invincio] ❌ window.gtag is NOT a function (got:", gtagType, ").",
-          "The gtag script may not have loaded yet or was blocked by an ad-blocker.",
-          "dataLayer:", window.dataLayer ?? "undefined"
-        );
-      }
-      // ── End diagnostics ───────────────────────────────────────────────────
 
       // Auto-close after 2.8 s
       setTimeout(onClose, 2800);
