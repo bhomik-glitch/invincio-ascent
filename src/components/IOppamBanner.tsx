@@ -75,7 +75,7 @@ const IOppamBanner = ({ className = "" }: { className?: string }) => {
             key={word}
             className="flex min-w-0 flex-col items-center gap-0.5 border-r border-white/10 px-0.5 py-2.5 last:border-r-0 sm:items-start sm:gap-1 sm:px-5 sm:py-6 lg:px-8"
           >
-            <dt className="font-serif text-xl font-bold leading-none text-[#F6B828] sm:text-4xl">{word[0]}</dt>
+            <dt className="font-serif text-xl font-bold leading-none text-[#F6B828] sm:text-4xl">{word === "Invincio's" ? <i>i</i> : word[0]}</dt>
             <dd className="font-sans text-[10px] font-semibold text-white sm:text-sm lg:text-base">
               {word}
               {word === "Potential" && <span className="hidden font-normal text-white/60 sm:inline"> and</span>}
