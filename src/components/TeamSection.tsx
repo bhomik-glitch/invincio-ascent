@@ -87,13 +87,6 @@ const teamMembers: Member[] = [
     objectPosition: "top",
   },
   {
-    name: "Ayuj Dev",
-    role: "Team Member",
-    bio: "Part of the Invincio team, supporting aspirants on their journey to the Armed Forces.",
-    image: "/assets/mentor/ayuj-dev.jpg",
-    objectPosition: "top",
-  },
-  {
     name: "Havildar Sanjay Kumar Choubey",
     role: "Kargil War Veteran · SSB Trainer",
     bio: "Kargil War veteran from Bihar, served with 1st BIHAR in the Batalik Sector. Former Havildar Major at 34 SSB, Allahabad — dedicated to training future defence aspirants.",
