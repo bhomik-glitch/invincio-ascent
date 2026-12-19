@@ -160,13 +160,6 @@ const mentors: Member[] = [
     objectPosition: "top",
   },
   {
-    name: "Maj Gen Vinod, VSM",
-    role: "Major General (Retd) · Strategic Mentor",
-    bio: "Military veteran with 37 years in Army Air Defence and SSB expertise, mentoring thousands in interviews, leadership, and career success. Strategic guidance that empowers individuals to excel.",
-    image: "/assets/mentor/vinod.png",
-    objectPosition: "top",
-  },
-  {
     name: "Dr. Hema Diwan",
     role: "Associate Professor, IIM Mumbai",
     bio: "Specialising in Corporate Sustainability, ESG, and Environmental Management. Gold Medalist and award-winning researcher who has trained professionals from top industries.",
