@@ -4,7 +4,6 @@ const ColKaushalKashyap = "/assets/mentor/kaushal.png";
 const LtColKaushalendraSingh = "/assets/mentor/kaushalendra.png";
 const BrigRamitMehta = "/assets/mentor/ramit-mehta.jpg";
 const ColIqbalSingh = "/assets/mentor/iqbal-singh.jpg";
-const TanyaArora = "/assets/mentor/tanya-arora.jpeg";
 
 /* ── Team Data ─────────────────────────────────────────────────────── */
 
@@ -74,10 +73,24 @@ const teamMembers: Member[] = [
     objectPosition: "top",
   },
   {
-    name: "Tanya Arora",
-    role: "Psychologist · Personality Development Expert",
-    bio: "Psychologist focused on personality development and emotional well-being. She works with defence aspirants to enhance communication, self-awareness, and mental resilience through practical psychological guidance.",
-    image: TanyaArora,
+    name: "Lt Col Kanninika Thakur",
+    role: "Lt Colonel · Personality Assessor",
+    bio: "OTA alumnus (WS-18, 2001), commissioned in ASC. Dy Director (HR) with Tata Electronics, Mumbai. Personality Assessor for 3 years at 19 SSB, assessed 7,500+ and mentored 2,500+ aspirants. With 400+ recommendations, she believes in holistic personality development rather than coaching.",
+    image: "/assets/mentor/kanninika-thakur.jpg",
+    objectPosition: "top",
+  },
+  {
+    name: "Deeksha Yadav",
+    role: "Counselling Psychologist",
+    bio: "Specialising in student development, personality assessment, and psychological guidance. Focused on fostering self-awareness, emotional intelligence, confidence, and effective communication, helping young individuals recognise their potential and build psychological readiness.",
+    image: "/assets/mentor/deeksha-yadav.jpg",
+    objectPosition: "top",
+  },
+  {
+    name: "Ayuj Dev",
+    role: "Team Member",
+    bio: "Part of the Invincio team, supporting aspirants on their journey to the Armed Forces.",
+    image: "/assets/mentor/ayuj-dev.jpg",
     objectPosition: "top",
   },
   {
