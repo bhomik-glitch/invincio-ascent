@@ -218,7 +218,7 @@ const NewCoursesModal = ({ isOpen, onClose, initialBatch }: NewCoursesModalProps
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
                     transition={{ duration: 0.2 }}
-                    className="p-6 bg-gray-50/50"
+                    className="max-h-[calc(100dvh-15rem)] overflow-y-auto overscroll-contain p-6 bg-gray-50/50"
                   >
                     <p className="text-[11px] text-[#C6A15B] font-medium italic mb-4">{batch!.tagline}</p>
                     <p className="text-[12px] text-gray-500 mb-3">{batch!.description}</p>

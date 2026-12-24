@@ -98,8 +98,10 @@ const UpcomingBatches = () => {
                     {batch.slots.slice(0, 3).map((s, i) => (
                       <Fragment key={s.label}>
                         {i > 0 && " · "}
-                        {s.label}
-                        {s.full && <span className="ml-1 text-[10px] uppercase tracking-wider text-red-600">Full</span>}
+                        <span className="whitespace-nowrap">
+                          {s.label}
+                          {s.full && <span className="ml-1 text-[10px] uppercase tracking-wider text-red-600">Full</span>}
+                        </span>
                       </Fragment>
                     ))}
                     {batch.slots.length > 3 && ` + ${batch.slots.length - 3} more`}
