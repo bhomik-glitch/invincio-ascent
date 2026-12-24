@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X, BookOpen, Calendar, ArrowRight, ArrowLeft, CheckCircle2, Lock } from "lucide-react";
 import { EASE_OUT, TAP_SCALE } from "@/lib/design-system";
-import { batches } from "@/data/batches";
+import { batches, fullNotice } from "@/data/batches";
 import { CATALOGUE } from "@/data/catalogue";
 import { payForBatch } from "@/lib/razorpay";
 import { useModalLock } from "@/lib/modal-lock";
@@ -53,7 +53,7 @@ const NewCoursesModal = ({ isOpen, onClose, initialBatch }: NewCoursesModalProps
     const idx = initialBatch ? batches.findIndex((b) => b.id === initialBatch) : -1;
     if (idx >= 0) {
       setActiveBatch(idx);
-      setSelectedSlot(batches[idx].slots[0].label); // soonest date preselected
+      setSelectedSlot(batches[idx].slots.find((s) => !s.full)?.label ?? null); // soonest open date preselected
     }
   }, [isOpen, initialBatch]);
 
@@ -195,7 +195,7 @@ const NewCoursesModal = ({ isOpen, onClose, initialBatch }: NewCoursesModalProps
                             {b.slots.length > 0 ? (
                               <>
                                 <Calendar className="w-3 h-3 text-gray-400" />
-                                {b.slots[0].label}{b.slots.length > 1 ? ` + ${b.slots.length - 1} more` : ""}
+                                {b.slots[0].label}{b.slots[0].full ? " (Full)" : ""}{b.slots.length > 1 ? ` + ${b.slots.length - 1} more` : ""}
                               </>
                             ) : (
                               <span className="text-green-600 font-semibold uppercase tracking-wider text-[10px]">
@@ -231,25 +231,33 @@ const NewCoursesModal = ({ isOpen, onClose, initialBatch }: NewCoursesModalProps
                       Available Start Dates
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-6">
-                      {batch!.slots.map(({ label: slot }) => {
+                      {batch!.slots.map(({ label: slot, full }) => {
                         const isSelected = selectedSlot === slot;
                         return (
                           <motion.button
                             key={slot}
                             whileTap={TAP_SCALE}
                             onClick={() => setSelectedSlot(slot)}
+                            disabled={full}
                             className={`relative flex items-center justify-center gap-2 p-3 rounded-xl border text-[13px] font-semibold transition-all duration-200 ${
-                              isSelected
+                              full
+                                ? "bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed"
+                                : isSelected
                                 ? "bg-[#00568C] border-[#00568C] text-white shadow-md"
                                 : "bg-white border-gray-200 text-[#374151] hover:border-[#00568C]/40 hover:shadow-sm"
                             }`}
                           >
                             {isSelected && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
                             {slot}
+                            {full && <span className="text-[10px] font-bold uppercase text-red-600">Full</span>}
                           </motion.button>
                         );
                       })}
                     </div>
+
+                    {fullNotice(batch!) && (
+                      <p className="-mt-3 mb-5 text-[12px] font-semibold text-red-600">{fullNotice(batch!)}</p>
+                    )}
 
                     <p className="text-[11px] font-bold text-[#00568C]/60 uppercase tracking-widest mb-3">
                       Your Details

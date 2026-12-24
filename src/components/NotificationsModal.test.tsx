@@ -10,8 +10,8 @@ describe("NotificationsModal SSB card", () => {
 
     fireEvent.click(screen.getByText("SSB Mentorship Program — Offline Batches"));
     for (const slot of ssb.slots) {
-      expect(screen.getAllByText(slot.label).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(slot.full ? `${slot.label} (FULL)` : slot.label).length).toBeGreaterThan(0);
     }
-    expect(screen.getByText(`Next batch starts ${ssb.slots[0].label}`)).toBeInTheDocument();
+    expect(screen.getByText(`Next batch starts ${ssb.slots.find((s) => !s.full)!.label}`)).toBeInTheDocument();
   });
 });

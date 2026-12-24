@@ -30,6 +30,12 @@ export const CATALOGUE: Record<string, { title: string; options: PayOption[] }> 
   "cds-integrated": { title: "CDS Integrated Program (Written + SSB)", options: [ONLINE, OFFLINE] },
 };
 
+// Sold-out start dates (slot labels). The site tags them FULL and the API refuses payment.
+// Each one disappears with its slot the day after it starts; no cleanup needed.
+export const FULL_SLOTS: Record<string, string[]> = {
+  "ssb-offline": ["18 Jan 2027"],
+};
+
 export function findPrice(batchId: string, optionId: string) {
   const batch = CATALOGUE[batchId];
   const option = batch?.options.find((o) => o.id === optionId);

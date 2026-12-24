@@ -1,6 +1,6 @@
 import { readJson, json, type Req, type Res } from "./_lib.js";
 import { env, rzp, type OrderNotes } from "./_pay.js";
-import { findPrice } from "../src/data/catalogue.js";
+import { findPrice, FULL_SLOTS } from "../src/data/catalogue.js";
 
 // POST { batchId, optionId, slot, name, email, phone } → { orderId, amount, keyId }
 export default async function handler(req: Req, res: Res) {
@@ -14,6 +14,7 @@ export default async function handler(req: Req, res: Res) {
     };
     const price = findPrice(notes.batchId, notes.optionId);
     if (!price) return json(res, 400, { error: "Unknown program or fee option" });
+    if (FULL_SLOTS[notes.batchId]?.includes(notes.slot)) return json(res, 400, { error: "That batch is full. Please pick another date." });
     if (notes.name.length < 2) return json(res, 400, { error: "Please enter your full name" });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(notes.email)) return json(res, 400, { error: "Please enter a valid email — your invoice is sent there" });
     if (notes.phone.length !== 10) return json(res, 400, { error: "Please enter a 10-digit mobile number" });

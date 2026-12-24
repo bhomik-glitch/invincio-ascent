@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Calendar, CheckCircle2, ArrowRight } from "lucide-react";
-import { useState } from "react";
-import { batches } from "@/data/batches";
+import { Fragment, useState } from "react";
+import { batches, fullNotice } from "@/data/batches";
 import NewCoursesModal from "./NewCoursesModal";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as [number, number, number, number];
@@ -86,11 +86,22 @@ const UpcomingBatches = () => {
                 )}
               </div>
 
+              {fullNotice(batch) && (
+                <p className="mb-4 text-xs font-semibold text-red-600 font-sans leading-relaxed">{fullNotice(batch)}</p>
+              )}
+
               <div className="mt-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-2">
                   <Calendar className="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                   <span className="text-sm font-bold text-neutral-800">
-                    Starts: {batch.slots.slice(0, 3).map((s) => s.label).join(" · ")}
+                    Starts:{" "}
+                    {batch.slots.slice(0, 3).map((s, i) => (
+                      <Fragment key={s.label}>
+                        {i > 0 && " · "}
+                        {s.label}
+                        {s.full && <span className="ml-1 text-[10px] uppercase tracking-wider text-red-600">Full</span>}
+                      </Fragment>
+                    ))}
                     {batch.slots.length > 3 && ` + ${batch.slots.length - 3} more`}
                   </span>
                 </div>

@@ -1,12 +1,13 @@
 // Single source of truth for batch cards (UpcomingBatches + NewCoursesModal).
 // Edit dates/fees here; both views pick them up.
 import { plusDays, isCurrent, today, SSB_VISIBLE_DAYS, WRITTEN_EXAM_END } from "@/lib/batch-visibility";
-import { CATALOGUE } from "./catalogue";
+import { CATALOGUE, FULL_SLOTS } from "./catalogue";
 
 export interface Slot {
   start: string; // YYYY-MM-DD
   label: string; // "15 Sep 2026" — also goes into the WhatsApp message
   until: string; // last day the slot stays listed (YYYY-MM-DD)
+  full?: boolean; // sold out: still listed, not bookable
 }
 
 export interface Batch {
@@ -134,14 +135,17 @@ const allBatches: Batch[] = [
 
 // Expired slots disappear; a batch with no open slot disappears with them.
 export const batches: Batch[] = allBatches
-  .map((b) => ({ ...b, slots: b.slots.filter(isCurrent) }))
+  .map((b) => ({
+    ...b,
+    slots: b.slots.filter(isCurrent).map((s) => ({ ...s, full: !!FULL_SLOTS[b.id]?.includes(s.label) })),
+  }))
   .filter((b) => b.slots.length > 0);
 
 // The batch starting soonest, for the hero "Join" button. Undefined when nothing is open.
 // Written-prep slots stay enrollable after their start date (they run till the exam),
 // so prefer a start that hasn't happened yet and only fall back to one in progress.
 const openSlots = batches
-  .flatMap((batch) => batch.slots.map((slot) => ({ batch, slot })))
+  .flatMap((batch) => batch.slots.filter((s) => !s.full).map((slot) => ({ batch, slot })))
   .sort((a, b) => a.slot.start.localeCompare(b.slot.start));
 
 export const nextBatch: { batch: Batch; slot: Slot } | undefined =
@@ -152,9 +156,17 @@ export const nextBatch: { batch: Batch; slot: Slot } | undefined =
 // is under way (written prep stays enrollable till the exam) so no stale date shows.
 export const batchCtas: { batch: Batch; slot?: Slot }[] = batches.map((batch) => ({
   batch,
-  slot: batch.slots.find((s) => s.start >= today()),
+  slot: batch.slots.find((s) => !s.full && s.start >= today()),
 }));
 
 // "SSB Mentorship Program (Offline)" -> "SSB Mentorship Program", to keep the
 // hero button on one line. The modal still shows the full title.
 export const shortTitle = (title: string) => title.replace(/\s*\(.*\)\s*/, "");
+
+// Shown only while a sold-out date is still listed, so it removes itself with that date.
+export const fullNotice = (batch: Batch) => {
+  const full = batch.slots.filter((s) => s.full).map((s) => s.label);
+  return full.length
+    ? `The ${full.join(" and ")} batch is full. Book your seat in another batch before those fill up too.`
+    : undefined;
+};

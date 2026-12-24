@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import armyFeed from "@/data/army-feed.json";
 import { WA_LABEL_SITE, trackWhatsApp } from "@/lib/whatsapp";
 import { MASTERCLASS, masterclassLive } from "@/data/masterclass";
-import { batches } from "@/data/batches";
+import { batches, fullNotice } from "@/data/batches";
 
 interface NotificationsModalProps {
   isOpen: boolean;
@@ -42,6 +42,7 @@ type Notification = DetailNotification;
 // No slots left (or batch pulled) => the card isn't listed at all.
 const ssb = batches.find((b) => b.id === "ssb-offline");
 const ssbDates = ssb?.slots.map((s) => s.label) ?? [];
+const nextOpenSsb = ssb?.slots.find((s) => !s.full)?.label;
 const monthYear = (label: string) => label.split(" ").slice(1).join(" ");
 const ssbRange =
   ssbDates.length > 1 && monthYear(ssbDates[0]) !== monthYear(ssbDates[ssbDates.length - 1])
@@ -94,7 +95,7 @@ const notifications: Notification[] = [
     sections: [
       {
         heading: "Batch Start Dates",
-        points: ssbDates,
+        points: ssb.slots.map((s) => (s.full ? `${s.label} (FULL)` : s.label)),
       },
       {
         heading: "Program Details",
@@ -115,10 +116,10 @@ const notifications: Notification[] = [
         ],
       },
     ],
-    highlight: `${ssbDates.length} offline ${ssbDates.length === 1 ? "batch" : "batches"} (${ssbRange}). 25 seats only — enroll early to avoid missing your batch.`,
+    highlight: `${ssbDates.length} offline ${ssbDates.length === 1 ? "batch" : "batches"} (${ssbRange}). 25 seats only — enroll early to avoid missing your batch. ${fullNotice(ssb) ?? ""}`.trim(),
     expected: {
       notification: "Admissions Open",
-      application: `Next batch starts ${ssbDates[0]}`,
+      application: nextOpenSsb ? `Next batch starts ${nextOpenSsb}` : "Next batch: to be announced",
     },
   }] : []),
   {
