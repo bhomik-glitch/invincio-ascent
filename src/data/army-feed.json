@@ -1,7 +1,16 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "note": "Curated Indian Army notification feed. scripts/track-army.mjs (GitHub Actions, every 6h) auto-publishes new curated items straight to this file, with each link resolved to the real publisher article URL. To remove an item, set its status to \"hidden\" — it renders nowhere and won't come back.",
   "items": [
+    {
+      "id": "ssc-tech-69-notification-2027",
+      "title": "Army SSC Tech 69 Notification 2027 Out, Apply Online Dates for Men and Women",
+      "link": "https://www.pw.live/defence/exams/army-ssc-tech-69-notification-2027",
+      "source": "PW",
+      "date": "2026-12-25",
+      "category": "officer",
+      "status": "published"
+    },
     {
       "id": "jag-recruitment-2027",
       "title": "Indian Army JAG Entry Scheme 125th Course Recruitment April 2027",
